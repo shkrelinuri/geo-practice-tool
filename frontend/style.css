@@ -1,0 +1,229 @@
+:root {
+  --ink: #1d2a26;
+  --paper: #f6f3ec;
+  --moss: #39594d;
+  --moss-deep: #253f37;
+  --clay: #b5603f;
+  --line: #d8d1c1;
+  --card: #ffffff;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #e9e5da;
+    --paper: #171c1a;
+    --moss: #8fb6a8;
+    --moss-deep: #c3dcd2;
+    --clay: #d98a6b;
+    --line: #33403b;
+    --card: #1f2522;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  line-height: 1.5;
+}
+
+.shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+.masthead h1 {
+  font-size: 2.1rem;
+  margin: 0 0 0.25rem;
+  letter-spacing: 0.01em;
+  color: var(--moss-deep);
+}
+
+.tagline {
+  margin: 0 0 2rem;
+  max-width: 46ch;
+  color: var(--ink);
+  opacity: 0.8;
+  font-size: 1.02rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1.4rem;
+}
+
+.panel h2 {
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--moss-deep);
+}
+
+.dropzone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 140px;
+  border: 1.5px dashed var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 1rem;
+  font-size: 0.95rem;
+  opacity: 0.85;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.dropzone:hover,
+.dropzone.dragover {
+  border-color: var(--moss);
+  background: color-mix(in srgb, var(--moss) 6%, transparent);
+}
+
+#preview {
+  width: 100%;
+  border-radius: 6px;
+  margin-top: 0.9rem;
+  max-height: 260px;
+  object-fit: contain;
+  background: var(--paper);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 1.1rem 0;
+  color: var(--ink);
+  opacity: 0.5;
+  font-size: 0.85rem;
+}
+.divider::before, .divider::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px solid var(--line);
+}
+.divider span { padding: 0 0.75rem; }
+
+.field-label {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 0.4rem;
+  opacity: 0.8;
+}
+
+.inline-form {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+input[type="text"], input[type="number"] {
+  flex: 1;
+  min-width: 120px;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.btn-primary, .btn-secondary {
+  padding: 0.55rem 1.1rem;
+  border-radius: 5px;
+  border: none;
+  font-family: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--moss);
+  color: var(--paper);
+}
+.btn-primary:hover { background: var(--moss-deep); }
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--moss);
+  color: var(--moss-deep);
+}
+.btn-secondary:hover { background: color-mix(in srgb, var(--moss) 10%, transparent); }
+
+.result-box {
+  margin-top: 1rem;
+  padding: 0.85rem;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--moss) 8%, var(--card));
+  font-size: 0.92rem;
+}
+
+.result-box.warn {
+  background: color-mix(in srgb, var(--clay) 12%, var(--card));
+}
+
+#map {
+  height: 300px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+
+.hint {
+  font-size: 0.85rem;
+  opacity: 0.7;
+  margin: 0.6rem 0 0;
+}
+
+.clues-panel { grid-column: span 2; }
+
+.clue-category {
+  border-top: 1px solid var(--line);
+  padding: 0.85rem 0;
+}
+.clue-category:first-child { border-top: none; padding-top: 0.2rem; }
+
+.clue-category h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.98rem;
+  color: var(--moss-deep);
+}
+
+.clue-category ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.clue-category li {
+  margin-bottom: 0.3rem;
+  font-size: 0.92rem;
+}
+
+.score-panel { grid-column: span 2; }
+
+footer {
+  margin-top: 2.5rem;
+  font-size: 0.8rem;
+  opacity: 0.6;
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .grid { grid-template-columns: 1fr; }
+  .clues-panel, .score-panel { grid-column: span 1; }
+}
