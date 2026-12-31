@@ -1,84 +1,58 @@
-# Geo Practice Tool
+# Geo Practice
 
-A self-practice companion for learning photo-geolocation skills — the same
-genre of skill GeoGuessr rewards, but aimed at teaching *you* to read the
-clues rather than at unmasking someone else's location from a photo they
-shared. Use it on your own travel photos, or public-domain / stock images
-you've deliberately chosen.
+A game that shows you a photo and asks where it was taken. You put a pin on the map, and then it explains which clues give the place away: the number plates, the letters on a sign, the lines on the road.
+
+**[Play it here](https://shkrelinuri.github.io/geo/)**
+
+![A photo from a street and the map with a pin](docs/game.webp)
+
+![The answer, with the distance and the clues](docs/answer.webp)
 
 ## What it does
 
-1. **EXIF extraction** — if a photo still has embedded GPS data, the app
-   reads it directly and reverse-geocodes it to a place name.
-2. **Google Maps link parsing** — paste a full Maps URL (one with an
-   `@lat,lon` or `?q=lat,lon` segment) and it'll pull the coordinates out
-   and drop a pin.
-3. **Visual-clues checklist** — when there's no metadata (the normal case
-   for screenshots and anything downloaded from social media), the app
-   walks you through the categories experienced players actually use:
-   road infrastructure, signage/language, architecture, vegetation/climate,
-   vehicles/plates, and sun position — plus a "provenance" category that
-   reminds you to check whether you're even looking at the original scene
-   (screenshot? photo-of-a-screen? watermark?).
-4. **Scoring** — enter the real coordinates once you know them, and it
-   scores your map-guess against the truth (Haversine distance + a
-   GeoGuessr-style exponential score out of 5000).
+- A daily game with the same five places for everyone, and practice games with the places you have seen least
+- Points for distance: 5,000 within 50 km, about half of that at 1,400 km
+- Three hints for each photo. A hint tells you where to look, not what it means, and costs 500 points
+- After the guess: the real place, your distance and what every clue means
+- The places you missed come back in their own game
+- Progress for each part of the world
+- One minute for each photo, if you want it harder
+- Your own photos: it reads the location saved inside, hides it, and lets you or a friend guess
 
-## What it deliberately does *not* do
+There are 35 places in 34 countries. Everything is in the page, so there is no account and no server. Your photos and results stay on your device.
 
-- No bundled "find anyone's location" pipeline, reverse face/person search,
-  or automatic resolution of shortened links (a shortened URL could point
-  anywhere; the backend only parses coordinates already visible in a URL
-  you pasted).
-- No scraping of GeoGuessr or other sites — the clues checklist is a
-  written-out reference of generally known geographic indicators, not
-  fetched from anyone's proprietary training data.
-- No bundled landmark-recognition model (see "Extending it" below for how
-  to wire one in with your own API key, if you want to add that yourself).
+## How it works
 
-Use it only on images you have the right to analyze.
+Plain JavaScript without a build step. Leaflet draws the map.
 
-## Running it
-
-### Backend
-```bash
-cd backend
-python -m venv venv && source venv/bin/activate   # or venv\Scripts\activate on Windows
-pip install -r requirements.txt
-uvicorn app:app --reload --port 8000
+```
+js/geo.js       distance, points, country under a pin, location inside a photo
+js/game.js      which places come next, progress, days in a row
+js/places.js    the photos, their clues and the guide
+js/map.js       the map and the photo viewer
+js/app.js       the screens
+data/world.js   country borders
+test/           tests for the rules and for every place
 ```
 
-### Frontend
-Just open `frontend/index.html` in a browser (it talks to
-`http://localhost:8000` by default — change `API_BASE` at the top of
-`script.js` if you serve the backend elsewhere). Or serve it statically:
-```bash
-cd frontend
-python -m http.server 5500
+- **The map has no names on it,** because they would be too much help. It is drawn from border data in the repo, so it needs no map service.
+- **Borders that cross the date line,** as in Russia and Fiji, go on past 180° instead of drawing a line around the world.
+- **The location in a photo** is read from the bytes of the JPEG on the device. Nothing is uploaded.
+- **Every place is tested:** the coordinates must be inside the country it names, and a hint may not contain the name of the country.
+
+## Run it
+
+```sh
+npm start    # http://localhost:8000
+npm test
 ```
 
-## Extending it (good next steps for learning)
+The first version was a Python tool for your own photos. This one does the same in the browser.
 
-- **Landmark detection**: wire in Google Cloud Vision's Landmark Detection
-  API (or a similar service) behind a new `/api/detect-landmark` route,
-  gated on a key you provide — good exercise in handling third-party API
-  auth and quotas.
-- **"Which region does this look like" classifier**: train a small image
-  classifier (even a simple CNN or a fine-tuned CLIP linear probe) on a
-  public geotagged dataset, such as the academic **Im2GPS** dataset, to
-  predict a broad region/continent. This is the closest real analogue to
-  "GeoGuessr AI" techniques, and it's a legitimate, well-scoped ML project
-  — note that even published research models only achieve country/region-
-  level accuracy on hard images, not exact coordinates, so set expectations
-  accordingly.
-- **Your own reference-image matcher**: embed a folder of *your own*
-  geotagged photos with CLIP and do nearest-neighbor search to match a new
-  photo against places you've already catalogued — useful for a personal
-  travel-photo organizer, and a nice intro to vector similarity search.
+## Photos and data
 
-## Stack
+The photos are from Wikimedia Commons, made smaller, under the Creative Commons licence of each photographer. Names, licences and links are in `js/places.js`, under every answer and on the page "Photos and map". Borders are from [Natural Earth](https://www.naturalearthdata.com) through [world-atlas](https://github.com/topojson/world-atlas). They show who controls a place, not who claims it.
 
-- Backend: FastAPI + Pillow/exifread + requests (reverse geocoding via the
-  free OpenStreetMap Nominatim API — please respect its usage policy/rate
-  limits if you deploy this beyond local testing)
-- Frontend: plain HTML/CSS/JS + Leaflet for the map
+## Author
+
+Built by [Nuri Shkreli](https://shkrelinuri.github.io/portfolio/) ([shkrelinuri](https://github.com/shkrelinuri)), backend and web developer in Tirana, Albania.

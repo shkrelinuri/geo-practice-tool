@@ -1,0 +1,6 @@
+{
+  "name": "geo-practice",
+  "private": true,
+  "description": "Guess where a photo was taken, and learn the clues",
+  "scripts": { "start": "python3 -m http.server 8000", "test": "node --test" }
+}
